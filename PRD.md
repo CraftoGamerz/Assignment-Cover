@@ -14,18 +14,23 @@ JIS Assignment Cover Studio creates polished, print-ready A4 assignment front pa
 
 ## Current request
 
-- Remove unused alternate-hosting and build-tool configuration.
-- Keep the project as a plain Next.js static export published to `CraftoGamerz/Assignment-Cover`.
-- Re-author the published Git history so `CraftoGamerz` is the sole displayed author and committer.
+- Search and check subjects by semester, including local timetable uploads, comma input and manual subjects.
+- Offer registration numbers and three case-insensitive shortcuts in isolated temporary drafts. Keep private profiles encrypted outside the repository.
+- Save preferences per browser and transfer them by file. No cloud synchronization.
+- Redesign the studio and five A4 layouts with paired logos, larger type, multiple previews and two editable colors.
 
 ## Constraints
 
 - Preserve the existing app behavior and user-owned settings.
 - Keep the repository URL and generated metadata aligned with the active GitHub Pages account.
 - GitHub Pages requires a repository/account plan that permits Pages for the repository visibility selected by the owner.
-- Rewriting history changes commit IDs and requires force-pushing `main` and `gh-pages`.
+- Keep existing source history. Only the generated Pages branch is replaced by the deployment script.
 
 ## Success criteria
+
+- Eight semester files load. Semester 3 uses the supplied timetable. Selected subjects and codes generate one page per combination.
+- Temporary sessions leave saved drafts intact. Public source and exported website assets contain no embedded private identifiers.
+- All themes fit standard student details and timetable titles at the supported print sizes.
 
 - `main` and `gh-pages` are pushed to `CraftoGamerz/Assignment-Cover`.
 - GitHub Pages returns the app HTML and stylesheet successfully.

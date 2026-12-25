@@ -14,3 +14,7 @@
 - [x] **4.3** `done` — Validate the plain Next.js static export.
 - [x] **4.4** `done` — Re-author and force-push published history as CraftoGamerz.
 - [x] **4.5** `done` — Verify public GitHub Pages assets.
+- [x] **5.1** `done` — Add catalogs, assets and data helpers.
+- [x] **5.2** `done` — Implement studio, preferences, temporary sessions and covers.
+- [x] **5.3** `done` — Test privacy, interaction, print and build.
+- [ ] **5.4** `in progress` — Publish and verify GitHub Pages.

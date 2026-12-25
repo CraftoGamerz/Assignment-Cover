@@ -25,3 +25,10 @@
 4.3 Validate the plain Next.js static export.
 4.4 Re-author `main` and `gh-pages` history as CraftoGamerz and force-push both branches.
 4.5 Verify the public GitHub Pages HTML and CSS endpoints and record the final state.
+
+## Phase 5 — Semester studio
+
+5.1 Add semester files, university asset, validated catalog, cover generation and private profile helpers.
+5.2 Connect the studio, per-browser draft, transfer, temporary sessions and redesigned A4 templates after 5.1.
+5.3 Validate privacy, interactions, print sizing and export after 5.2.
+5.4 Publish the verified source and static output to the current GitHub Pages repository as CraftoGamerz and check the live assets.

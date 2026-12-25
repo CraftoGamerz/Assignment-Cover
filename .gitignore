@@ -34,3 +34,8 @@ next-env.d.ts
 /dist/
 /outputs/
 /work/
+
+# Local student data
+*.jis
+Unlock.txt
+studio-preferences*.json

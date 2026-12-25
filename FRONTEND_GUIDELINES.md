@@ -8,8 +8,8 @@
 
 ## Color and type
 
-- Base ink: `#18201d`; muted copy: `#69736f`; paper: white.
-- Accent is user-selectable and applied as `--page-accent`.
+- Base ink #192038, muted #606981, paper white and blue controls #4649ce. Use 8px spacing, a fixed-width editor, and a fluid dotted preview surface. Below 800px switch panes with a visible toggle.
+- Two user-selectable colors use `--a` and `--b`. Darken pale accents for readable headings. Keep the line artwork clear of long titles and allow wrapping after slashes.
 - Geist is the primary font.
 - Master font size scales all cover typography while preserving hierarchy.
 
@@ -17,7 +17,8 @@
 
 - A4 portrait, 210 × 297 mm.
 - Default left binding margin: 25.4 mm / 1 inch, adjustable from 12–40 mm.
-- Cover middle uses a three-part typographic information band: assignment number, academic context, paper code.
+- Pair the college and university marks above a bold subject and assignment composition. Use precise line art, an academic context strip and a legible student table. Scale type and margins with preview width. Offer palettes, native color pickers and hex editing for two colors.
+- Use labelled checkboxes, keyboard search, visible focus and inline error states. Fit each A4 sheet separately for print.
 
 ## Components and states
 
