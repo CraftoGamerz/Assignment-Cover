@@ -28,4 +28,4 @@
 - [x] **7.3** `done` — Validate saved settings, layout and print.
 - [x] **7.4** `done` — Add hosted encrypted profiles and trusted browser access.
 - [x] **7.5** `done` — Verify trust, isolation, errors and public file contents.
-- [ ] **7.6** `in progress` — Publish and verify the live update.
+- [x] **7.6** `done` — Publish and verify the live update.
