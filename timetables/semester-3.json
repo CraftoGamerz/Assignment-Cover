@@ -1,0 +1,372 @@
+{
+  "meta": {
+    "batches": [
+      "G1",
+      "G2"
+    ],
+    "routineName": "Year 2 · Semester 3 (ODD)",
+    "college": "JIS College of Engineering",
+    "branch": "CSE (AIML)",
+    "section": "2A",
+    "academicYear": "2026-27",
+    "routineId": "y2s3"
+  },
+  "subjects": [
+    {
+      "color": "#4f8ef7",
+      "bg": "rgba(79,142,247,.14)",
+      "code": "AM301",
+      "instructor": "Dr. Monish Mukul Das (MMD)",
+      "label": "Operating System",
+      "id": "OS"
+    },
+    {
+      "code": "AM302",
+      "color": "#a78bfa",
+      "id": "DAA",
+      "instructor": "Mrs. Saswati Rakshit (SR)",
+      "label": "Design and Analysis of Algorithms",
+      "bg": "rgba(167,139,250,.14)"
+    },
+    {
+      "instructor": "Mr. Arnab Kumar Das (AKD)",
+      "label": "Object Oriented Programming",
+      "code": "AM303",
+      "color": "#fb923c",
+      "id": "OOP",
+      "bg": "rgba(251,146,60,.14)"
+    },
+    {
+      "label": "Discrete Mathematics",
+      "instructor": "Mr. Asish Dutta (AD)",
+      "id": "DM",
+      "code": "M(AM)301",
+      "color": "#2dd4bf",
+      "bg": "rgba(45,212,191,.14)"
+    },
+    {
+      "color": "#2ecc71",
+      "instructor": "Mr. Kunal Nag (KN)",
+      "code": "EC(AM)301",
+      "id": "ADE",
+      "label": "Analog And Digital Electronics",
+      "bg": "rgba(46,204,113,.14)"
+    },
+    {
+      "label": "Operating System Lab",
+      "bg": "rgba(122,176,255,.14)",
+      "code": "AM391",
+      "color": "#7ab0ff",
+      "id": "OS_L",
+      "instructor": "Dr. Monish Mukul Das (MMD)"
+    },
+    {
+      "instructor": "Mrs. Saswati Rakshit (SR)",
+      "color": "#c4b5fd",
+      "id": "DAA_L",
+      "bg": "rgba(196,181,253,.14)",
+      "code": "AM392",
+      "label": "DAA Lab"
+    },
+    {
+      "label": "OOP Lab",
+      "code": "AM393",
+      "id": "OOP_L",
+      "bg": "rgba(253,186,116,.14)",
+      "color": "#fdba74",
+      "instructor": "Mr. Arnab Kumar Das (AKD)"
+    },
+    {
+      "color": "#f0a500",
+      "instructor": "Dr. Sayan Chakraborty (SC)",
+      "bg": "rgba(240,165,0,.14)",
+      "id": "ITW",
+      "code": "AM394",
+      "label": "IT Workshop (SciLab/MATLAB/Python/R)"
+    },
+    {
+      "instructor": "Mr. Kunal Nag (KN)",
+      "label": "Analog & Digital Electronics Lab",
+      "bg": "rgba(134,239,172,.14)",
+      "code": "EC(AM)391",
+      "id": "ADE_L",
+      "color": "#86efac"
+    },
+    {
+      "id": "OTHER",
+      "bg": "rgba(139,146,168,.14)",
+      "color": "#8b92a8",
+      "instructor": "",
+      "code": "",
+      "label": "Other / Mentoring"
+    }
+  ],
+  "schedule": {
+    "1": [
+      {
+        "room": "M326",
+        "teacher": "KN",
+        "batch": "G1",
+        "note": "Analog & Digital Electronics Lab",
+        "subj": "ADE_L",
+        "time": "10:00–11:45"
+      },
+      {
+        "teacher": "MMD",
+        "subj": "OS_L",
+        "time": "10:00–11:45",
+        "batch": "G2",
+        "room": "MB116",
+        "note": "Operating System Lab"
+      },
+      {
+        "batch": "both",
+        "subj": "OS",
+        "time": "11:50–12:40",
+        "note": "Operating System",
+        "room": "CMS304",
+        "teacher": "MMD"
+      },
+      {
+        "note": "Mentoring",
+        "teacher": "",
+        "room": "",
+        "batch": "both",
+        "time": "12:45–13:35",
+        "subj": "OTHER"
+      },
+      {
+        "room": "MB423",
+        "batch": "G1",
+        "note": "Design and Analysis of Algorithms",
+        "teacher": "SR",
+        "subj": "DAA",
+        "time": "14:05–14:55"
+      },
+      {
+        "subj": "DAA",
+        "batch": "G2",
+        "time": "15:00–15:50",
+        "note": "Design and Analysis of Algorithms",
+        "teacher": "SR",
+        "room": "MB423"
+      },
+      {
+        "teacher": "SC",
+        "batch": "G1",
+        "note": "IT Workshop",
+        "room": "MB116",
+        "time": "15:55–16:45",
+        "subj": "ITW"
+      },
+      {
+        "subj": "DAA_L",
+        "time": "15:55–17:40",
+        "teacher": "SR",
+        "note": "DAA Lab",
+        "room": "LAB10",
+        "batch": "G2"
+      }
+    ],
+    "2": [
+      {
+        "teacher": "MMD",
+        "time": "10:00–11:45",
+        "subj": "OS_L",
+        "note": "Operating System Lab",
+        "batch": "G1",
+        "room": "MB116"
+      },
+      {
+        "subj": "OOP_L",
+        "time": "10:00–11:45",
+        "batch": "G2",
+        "teacher": "AKD",
+        "room": "LAB10",
+        "note": "OOP Lab"
+      },
+      {
+        "note": "Design and Analysis of Algorithms",
+        "teacher": "SR",
+        "room": "CMS304",
+        "batch": "both",
+        "time": "11:50–12:40",
+        "subj": "DAA"
+      },
+      {
+        "batch": "both",
+        "note": "Object Oriented Programming",
+        "teacher": "AKD",
+        "room": "CMS304",
+        "subj": "OOP",
+        "time": "12:45–13:35"
+      },
+      {
+        "teacher": "MMD",
+        "time": "15:00–15:50",
+        "subj": "OS",
+        "note": "Operating System",
+        "batch": "both",
+        "room": "CMS304"
+      },
+      {
+        "subj": "DM",
+        "time": "15:55–16:45",
+        "batch": "both",
+        "room": "CMS304",
+        "teacher": "AD",
+        "note": "Discrete Mathematics"
+      }
+    ],
+    "3": [
+      {
+        "time": "10:00–10:50",
+        "subj": "DM",
+        "teacher": "AD",
+        "room": "MB426",
+        "note": "Discrete Mathematics",
+        "batch": "G2"
+      },
+      {
+        "batch": "G2",
+        "teacher": "AKD",
+        "subj": "OOP",
+        "time": "10:55–11:45",
+        "note": "Object Oriented Programming",
+        "room": "MB423"
+      },
+      {
+        "time": "11:50–13:35",
+        "subj": "ADE_L",
+        "teacher": "KN",
+        "batch": "G2",
+        "room": "M326",
+        "note": "Analog & Digital Electronics Lab"
+      },
+      {
+        "note": "Analog & Digital Electronics",
+        "room": "MB423",
+        "teacher": "KN",
+        "batch": "G1",
+        "subj": "ADE",
+        "time": "14:05–14:55"
+      },
+      {
+        "note": "Operating System",
+        "teacher": "MMD",
+        "room": "MB426",
+        "batch": "G1",
+        "time": "15:00–15:50",
+        "subj": "OS"
+      },
+      {
+        "note": "Analog & Digital Electronics",
+        "room": "MB423",
+        "teacher": "KN",
+        "batch": "G2",
+        "subj": "ADE",
+        "time": "15:00–15:50"
+      },
+      {
+        "room": "MB423",
+        "note": "Discrete Mathematics",
+        "time": "15:55–16:45",
+        "subj": "DM",
+        "teacher": "AD",
+        "batch": "G1"
+      },
+      {
+        "note": "Object Oriented Programming",
+        "teacher": "AKD",
+        "room": "MB426",
+        "batch": "G1",
+        "subj": "OOP",
+        "time": "16:50–17:40"
+      }
+    ],
+    "4": [
+      {
+        "time": "11:50–12:40",
+        "subj": "DAA",
+        "teacher": "SR",
+        "room": "CMS304",
+        "note": "Design and Analysis of Algorithms",
+        "batch": "both"
+      },
+      {
+        "time": "12:45–13:35",
+        "batch": "both",
+        "subj": "ADE",
+        "note": "Analog & Digital Electronics",
+        "teacher": "KN",
+        "room": "CMS304"
+      },
+      {
+        "batch": "both",
+        "time": "14:05–14:55",
+        "subj": "DM",
+        "note": "Discrete Mathematics",
+        "teacher": "AD",
+        "room": "CMS409"
+      },
+      {
+        "room": "",
+        "batch": "both",
+        "note": "Mentoring",
+        "teacher": "",
+        "time": "15:00–15:50",
+        "subj": "OTHER"
+      },
+      {
+        "teacher": "SR",
+        "room": "LAB10",
+        "note": "DAA Lab",
+        "time": "15:55–17:40",
+        "batch": "G1",
+        "subj": "DAA_L"
+      },
+      {
+        "time": "15:55–16:45",
+        "subj": "ITW",
+        "batch": "G2",
+        "teacher": "SC",
+        "room": "MB116",
+        "note": "IT Workshop"
+      }
+    ],
+    "5": [
+      {
+        "room": "MB426",
+        "note": "Operating System",
+        "time": "12:45–13:35",
+        "teacher": "MMD",
+        "subj": "OS",
+        "batch": "both"
+      },
+      {
+        "subj": "ADE",
+        "teacher": "KN",
+        "time": "14:05–14:55",
+        "room": "CMS409",
+        "note": "Analog & Digital Electronics",
+        "batch": "both"
+      },
+      {
+        "teacher": "AKD",
+        "subj": "OOP",
+        "time": "15:00–15:50",
+        "note": "Object Oriented Programming",
+        "batch": "both",
+        "room": "CMS409"
+      },
+      {
+        "batch": "G1",
+        "note": "Object Oriented Programming Lab",
+        "room": "LAB10",
+        "teacher": "AKD",
+        "time": "15:55–16:45",
+        "subj": "OS"
+      }
+    ]
+  }
+}
