@@ -17,4 +17,4 @@
 - [x] **5.1** `done` — Add catalogs, assets and data helpers.
 - [x] **5.2** `done` — Implement studio, preferences, temporary sessions and covers.
 - [x] **5.3** `done` — Test privacy, interaction, print and build.
-- [ ] **5.4** `in progress` — Publish and verify GitHub Pages.
+- [x] **5.4** `done` — Publish and verify GitHub Pages.
