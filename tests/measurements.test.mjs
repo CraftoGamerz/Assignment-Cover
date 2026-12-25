@@ -14,6 +14,16 @@ test('typed arithmetic and mixed units are converted into millimetres',()=>{
   assert.equal(displayValue(100,'cm'),10)
 })
 
+test('existing drafts receive the default line weight and preserve typed values',()=>{
+  const old={...defaults}
+  delete old.artWeight
+  assert.equal(readSettings(old).artWeight,.32)
+  const value=calculate('0.75 pt','mm')
+  assert.equal(readSettings({...old,artWeight:value}).artWeight,value)
+  assert.equal(readSettings({...old,artWeight:0}).artWeight,.18)
+  assert.equal(readSettings({...old,artWeight:1}).artWeight,.55)
+})
+
 test('invalid or incompatible expressions are rejected',()=>{
   for(const expr of ['1/0','(5+2','2**3','foo()', '2mm*3mm', '2 %', '', '2e10', '3cm;4', '8.3.2', '12+']) {
     assert.throws(()=>calculate(expr,'mm'))

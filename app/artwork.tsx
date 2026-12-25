@@ -1,48 +1,102 @@
+import type { CSSProperties } from 'react'
 import type { Design } from './model'
 
-const series = (n:number) => Array.from({length:n},(_,i)=>i)
-const drawings = {
-  orbit: <>
-    {series(9).map(i=><ellipse key={i} cx="50" cy="50" rx="43" ry="21" transform={`rotate(${20*i} 50 50)`} />)}
-    <circle cx="50" cy="50" r="12" className="secondary"/>
+// Reviewed SVG paths from Tabler Icons and Wikimedia Commons.
+// Attribution, original URLs and the MIT license are in public/artwork-notices.txt.
+type Outline = Exclude<Design['motif'],'divider'|'taper'>
+const outlines = {
+  'laurel-wreath': <>
+    <path d="M6.436 8a8.6 8.6 0 0 0 -.436 2.727c0 4.017 2.686 7.273 6 7.273s6 -3.256 6 -7.273a8.6 8.6 0 0 0 -.436 -2.727" />
+    <path d="M14.5 21s-.682 -3 -2.5 -3s-2.5 3 -2.5 3" />
+    <path d="M18.52 5.23c.292 1.666 -1.02 2.77 -1.02 2.77s-1.603 -.563 -1.895 -2.23c-.292 -1.666 1.02 -2.77 1.02 -2.77s1.603 .563 1.895 2.23" />
+    <path d="M21.094 12.14c-1.281 1.266 -3.016 .76 -3.016 .76s-.454 -1.772 .828 -3.04c1.28 -1.266 3.016 -.76 3.016 -.76s.454 1.772 -.828 3.04" />
+    <path d="M17.734 18.826c-1.5 -.575 -1.734 -2.19 -1.734 -2.19s1.267 -1.038 2.767 -.462c1.5 .575 1.733 2.19 1.733 2.19s-1.267 1.038 -2.767 .462" />
+    <path d="M6.267 18.826c1.5 -.575 1.733 -2.19 1.733 -2.19s-1.267 -1.038 -2.767 -.462c-1.5 .575 -1.733 2.19 -1.733 2.19s1.267 1.038 2.767 .462" />
+    <path d="M2.906 12.14c1.281 1.266 3.016 .76 3.016 .76s.454 -1.772 -.828 -3.04c-1.281 -1.265 -3.016 -.76 -3.016 -.76s-.454 1.772 .828 3.04" />
+    <path d="M5.48 5.23c-.292 1.666 1.02 2.77 1.02 2.77s1.603 -.563 1.895 -2.23c.292 -1.666 -1.02 -2.77 -1.02 -2.77s-1.603 .563 -1.895 2.23" />
   </>,
-  leaf: <>
-    <path d="M14 94 Q55 64 79 9 M31 80 Q4 47 79 9 Q87 75 31 80Z"/>
-    {series(6).map(i=><path key={i} className="secondary" d={`M${26+i*7} ${69-i*8} q0 -14 ${4+i*1.6} -20 M${34+i*7} ${76-i*9} q14 -1 22 -9`}/>)}
+  'feather': <>
+    <path d="M4 20l10 -10m0 -5v5h5m-9 -1v5h5m-9 -1v5h5m-5 -5l4 -4l4 -4" />
+    <path d="M19 10c.638 -.636 1 -1.515 1 -2.486a3.515 3.515 0 0 0 -3.517 -3.514c-.97 0 -1.847 .367 -2.483 1m-3 13l4 -4l4 -4" />
   </>,
-  filigree: <>
-    <path d="M0 50 H28 C36 50 39 33 31 38 S38 60 50 50 S69 35 71 44 S65 55 62 50 H100 M0 55 H23 M77 45 H100"/>
-    <path className="secondary" d="M50 37 Q53 46 61 50 Q53 54 50 63 Q47 54 39 50 Q47 46 50 37Z"/>
+  'geometry': <>
+    <path d="M7 21l4 -12m2 0l1.48 4.439m.949 2.847l1.571 4.714" />
+    <path d="M10 7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path d="M4 12c1.526 2.955 4.588 5 8 5c3.41 0 6.473 -2.048 8 -5" />
+    <path d="M12 5v-2" />
   </>,
-  wave: <>{series(9).map(i=><path key={i} d={`M1 ${48+i*1.6} C30 ${12+i*6} 65 ${89-i*6} 99 ${46+i*.75}`} />)}</>,
-  grid: <>{series(5).map(i=><path key={i} d={`M${11+i*13} 75 l24 -50 M11 ${75-i*12.5} h76`} />)}</>,
-  peak: <>
-    <circle className="secondary" cx="61" cy="36" r="19"/>
-    <path d="M3 73 L36 23 66 71 M18 72 L36 42 58 73 M54 52 L70 30 97 73 H3 M27 37 L36 41 41 33 M5 79 H82 M19 85 H95"/>
-    {series(5).map(i=><path key={i} d={`M${40+i*4} ${34+i*6} l-1 8`}/>)}
+  'mountain': <>
+    <path d="M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612" />
+    <path d="M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2" />
   </>,
-  sun: <>
-    <path d="M4 69 H96 M18 75 H82 M34 81 H66 M27 69 A23 23 0 0 1 73 69"/>
-    {series(17).map(i=><path key={i} d={`M50 40 V${i%2?27:22}`} transform={`rotate(${i*10-80} 50 69)`} />)}
+  'sunset-2': <>
+    <path d="M3 13h1" />
+    <path d="M20 13h1" />
+    <path d="M5.6 6.6l.7 .7" />
+    <path d="M18.4 6.6l-.7 .7" />
+    <path d="M8 13a4 4 0 1 1 8 0" />
+    <path d="M3 17h18" />
+    <path d="M7 20h5" />
+    <path d="M16 20h1" />
+    <path d="M12 5v-1" />
   </>,
-  shell: <>
-    <path d="M95 65 C95 -9 8 -9 8 52 C8 98 70 98 70 57 C70 26 26 26 26 54 C26 75 56 75 56 55 C56 43 39 43 39 55 Q39 61 45 60"/>
-    {series(14).map(i=><path key={i} transform={`rotate(${i*15} 48 53) scale(1)`} d={`M48 ${13+i*.6} Q${68-i} 23 48 ${32+i*.75}`} />)}
+  'spiral': <>
+    <path d="M10 12.057a1.9 1.9 0 0 0 .614 .743c1.06 .713 2.472 .112 3.043 -.919c.839 -1.513 -.022 -3.368 -1.525 -4.08c-2 -.95 -4.371 .154 -5.24 2.086c-1.095 2.432 .29 5.248 2.71 6.246c2.931 1.208 6.283 -.418 7.438 -3.255c1.36 -3.343 -.557 -7.134 -3.896 -8.41c-3.855 -1.474 -8.2 .68 -9.636 4.422c-1.63 4.253 .823 9.024 5.082 10.576c4.778 1.74 10.118 -.941 11.833 -5.59a9.354 9.354 0 0 0 .577 -2.813" />
   </>,
-  lotus: <>
-    {[0,-27,27,-54,54].map(i=><path key={i} transform={`rotate(${i} 50 78)`} d="M50 78 Q22 46 50 13 Q78 46 50 78Z"/>)}
-    <path className="secondary" d="M3 78 Q17 62 50 78 Q83 62 97 78 Q76 91 50 78 Q24 91 3 78Z"/>
+  'plant-2': <>
+    <path d="M2 9a10 10 0 1 0 20 0" />
+    <path d="M12 19a10 10 0 0 1 10 -10" />
+    <path d="M2 9a10 10 0 0 1 10 10" />
+    <path d="M12 4a9.7 9.7 0 0 1 2.99 7.5" />
+    <path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5" />
   </>,
-  stars: <>
-    <circle cx="50" cy="50" r="40" strokeDasharray="1.8 4"/>
-    <path d="M10 55 L29 33 54 47 75 19 M54 47 L68 71 34 85" className="secondary"/>
-    {[[10,55],[29,33],[54,47],[75,19],[68,71],[34,85]].map(([x,y])=><path key={x} d={`M${x} ${y-6} q1 5 5 6 q-4 1 -5 6 q-1 -5 -5 -6 q4 -1 5 -6Z`}/>)}
-  </>
-} satisfies Record<Design['motif'],React.ReactNode>
+  'world': <>
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+    <path d="M3.6 9h16.8" />
+    <path d="M3.6 15h16.8" />
+    <path d="M11.5 3a17 17 0 0 0 0 18" />
+    <path d="M12.5 3a17 17 0 0 1 0 18" />
+  </>,
+} satisfies Record<Outline,React.ReactNode>
 
-export function Artwork({motif}:{motif:Design['motif']}) {
-  const wide=motif==='wave'||motif==='filigree'
-  return <svg viewBox={wide?'0 34 100 32':'0 0 100 100'} className={'art '+motif} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinejoin="round" strokeLinecap="round">
-    {drawings[motif]}
+type ArtworkProps = {
+  motif:Design['motif']
+  size?:number
+  weight?:number
+  number?:string
+}
+
+export function Artwork({motif,size,weight=0.32,number}:ArtworkProps) {
+  const wide=motif==='divider'||motif==='taper'
+  const mm=(size??1)*(wide?70:motif==='plant-2'||motif==='sunset-2'?23:motif==='laurel-wreath'?40:32)
+  const style:CSSProperties|undefined=size ? {width:mm/2.1+'cqw'} : undefined
+  const common={className:'art '+motif,style,'aria-hidden':true} as const
+
+  if(motif==='divider'){
+    // Keep the two rails separate from the central stroke at small print sizes.
+    const line=size ? Math.min(1.8,weight*400/mm*.72) : 5
+    return <svg {...common} viewBox="0 -5 400 26" fill="currentColor">
+      <path d="M205 1043.375v2h180l10-.5v-1l-10-.5H205zm-200 .5v1l9.96875.5H195v-2H14.96875l-9.96875.5z" transform="translate(0 -1036.3622)"/>
+      <g fill="white" stroke="currentColor" strokeWidth={line}>
+        <path d="M15 10.5h370m-370-5h370"/>
+        <path d="M206.375 8a6.375 6.375 0 1 1-12.75 0 6.375 6.375 0 1 1 12.75 0z"/>
+        <path d="M202.77512125 8.00002625a2.77512625 2.77512625 0 1 1-5.5502525 0 2.77512625 2.77512625 0 1 1 5.5502525 0z"/>
+      </g>
+    </svg>
+  }
+  if(motif==='taper'){
+    // The source is a filled engraving. Adjust its depth without blunting the tips.
+    const depth=1.05*(weight/.32)**.55
+    return <svg {...common} viewBox="-1 -10 422 20" fill="currentColor">
+      <path transform={`scale(1 ${depth}) translate(0 -1046.3622)`} d="m 147.9375,1041.2687 c -4.69071,0.3854 -24.51869,4.581 -130.5625,5.0625 l -17.59375,0 c 3.121297,0 5.790417,0.025 8.78125,0.031 -2.990833,0.01 -5.659953,0.031 -8.78125,0.031 l 17.59375,0 c 131.83908,0.5985 130.21717,7.1966 132.40625,4.4375 4.55214,-3.4662 10.30084,-4.0958 14.46875,-4.4375 l 0.53125,0 c -0.063,0 -0.12372,-0.027 -0.1875,-0.031 0.0637,0 0.12465,-0.027 0.1875,-0.031 l -0.53125,0 c -4.16791,-0.3417 -9.91661,-0.9713 -14.46875,-4.4375 -0.42831,-0.5399 -0.70273,-0.7188 -1.84375,-0.625 z m 122.78125,0 c -0.44912,0.06 -0.65196,0.2651 -0.9375,0.625 -4.55214,3.4662 -10.30084,4.0958 -14.46875,4.4375 l -0.53125,0 c -0.0519,0 -0.1044,0 -0.15625,0 0.11317,0.01 0.22781,0.023 0.34375,0.031 -0.0638,0 -0.12455,0.027 -0.1875,0.031 l 0.53125,0 c 4.16791,0.3417 9.91661,0.9713 14.46875,4.4375 2.18908,2.7591 0.56717,-3.839 132.40625,-4.4375 l 17.59375,0 c -3.1213,0 -5.79042,-0.025 -8.78125,-0.031 2.99083,-0.01 5.65995,-0.031 8.78125,-0.031 l -17.59375,0 c -114.64224,-0.5205 -128.47468,-5.4632 -131.46875,-5.0625 z m -16.09375,5.0625 c -0.0717,0 -0.14825,0 -0.21875,0 -0.29057,-0.017 -0.54293,-0.021 -0.8125,-0.031 -4.57595,-0.6705 -8.8125,-4.9062 -8.8125,-4.9062 -4.08733,3.9858 -8.67706,4.8027 -9.625,4.9375 l -0.375,0 c 0,0 0.15931,0.028 0.1875,0.031 -0.0282,0 -0.1875,0.031 -0.1875,0.031 l 0.375,0 c 0.94794,0.1348 5.53767,0.9517 9.625,4.9375 0,0 4.25627,-4.2501 8.84375,-4.9063 0.25903,-0.01 0.50301,-0.015 0.78125,-0.031 -0.0734,0 -0.14544,-0.026 -0.21875,-0.031 0.14565,-0.011 0.29164,-0.028 0.4375,-0.031 z m -19.84375,0.062 c -0.0215,-0.011 -0.041,-0.021 -0.0625,-0.031 0.0216,-0.011 0.0408,-0.02 0.0625,-0.031 l -0.125,0 c -9.91416,-4.9356 -14.9181,-4.9375 -24.875,-4.9375 -9.9569,0 -14.96084,0 -24.875,4.9375 l -0.125,0 c 0.0217,0.011 0.0409,0.02 0.0625,0.031 -0.0215,0.011 -0.041,0.021 -0.0625,0.031 l 0.125,0 c 9.91359,4.9352 14.91839,4.9375 24.875,4.9375 9.95661,0 14.96141,0 24.875,-4.9375 z m -50,0 c 0,0 -0.15931,-0.028 -0.1875,-0.031 0.0282,0 0.1875,-0.031 0.1875,-0.031 l -0.375,0 c -0.94794,-0.1348 -5.53767,-0.9517 -9.625,-4.9375 0,0 -4.23655,4.2357 -8.8125,4.9062 -0.26957,0.01 -0.52193,0.014 -0.8125,0.031 0.0733,0 0.14555,0.026 0.21875,0.031 -0.0733,0.01 -0.14538,0.028 -0.21875,0.031 0.27824,0.016 0.52222,0.021 0.78125,0.031 4.58748,0.6562 8.84375,4.9063 8.84375,4.9063 4.08733,-3.9858 8.67706,-4.8027 9.625,-4.9375 l 0.375,0 z"/>
+    </svg>
+  }
+
+  // Convert millimetres to the original SVG view box. Smaller artwork keeps its stroke.
+  return <svg {...common} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    strokeWidth={size ? Math.min(1.18,24*weight/mm) : 1.15} strokeLinecap="round" strokeLinejoin="round">
+    {outlines[motif]}
+    {motif==='laurel-wreath' && number &&
+      <text x="12" y="12.6" fill="currentColor" stroke="none" textAnchor="middle" fontSize="5.2" fontFamily="Georgia,serif">{number}</text>}
   </svg>
 }

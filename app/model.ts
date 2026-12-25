@@ -5,20 +5,20 @@ type DesignSpec = {
   label:string
   layout:'side'|'center'|'crest'|'index'
   type:'sans'|'serif'|'italic'|'mono'
-  motif:'orbit'|'leaf'|'filigree'|'wave'|'grid'|'peak'|'sun'|'shell'|'lotus'|'stars'
+  motif:'laurel-wreath'|'feather'|'divider'|'taper'|'geometry'|'mountain'|'sunset-2'|'spiral'|'plant-2'|'world'
   details:'paired'|'lined'|'columns'
 }
 export const designs = {
-  minimal:  {label:'Minimal',  layout:'side',   type:'sans',   motif:'orbit',    details:'paired'},
-  editorial:{label:'Editorial',layout:'side',   type:'serif',  motif:'leaf',     details:'lined'},
-  frame:    {label:'Frame',    layout:'center', type:'serif',  motif:'filigree', details:'paired'},
-  ribbon:   {label:'Ribbon',   layout:'center', type:'italic', motif:'wave',     details:'columns'},
-  ledger:   {label:'Ledger',   layout:'index',  type:'mono',   motif:'grid',     details:'lined'},
-  alpine:   {label:'Alpine',   layout:'side',   type:'sans',   motif:'peak',     details:'columns'},
-  dawn:     {label:'Dawn',     layout:'crest',  type:'serif',  motif:'sun',      details:'paired'},
-  nautilus: {label:'Nautilus', layout:'side',   type:'italic', motif:'shell',    details:'lined'},
-  lotus:    {label:'Lotus',    layout:'crest',  type:'italic', motif:'lotus',    details:'columns'},
-  atlas:    {label:'Atlas',    layout:'index',  type:'sans',   motif:'stars',    details:'paired'},
+  minimal:  {label:'Minimal',  layout:'side',   type:'sans',   motif:'laurel-wreath',    details:'paired'},
+  editorial:{label:'Editorial',layout:'side',   type:'serif',  motif:'feather',     details:'lined'},
+  frame:    {label:'Frame',    layout:'center', type:'serif',  motif:'divider', details:'paired'},
+  ribbon:   {label:'Ribbon',   layout:'center', type:'italic', motif:'taper',     details:'columns'},
+  ledger:   {label:'Ledger',   layout:'index',  type:'mono',   motif:'geometry',     details:'lined'},
+  alpine:   {label:'Alpine',   layout:'side',   type:'sans',   motif:'mountain',     details:'columns'},
+  dawn:     {label:'Dawn',     layout:'crest',  type:'serif',  motif:'sunset-2',      details:'paired'},
+  nautilus: {label:'Nautilus', layout:'side',   type:'italic', motif:'spiral',    details:'lined'},
+  lotus:    {label:'Lotus',    layout:'crest',  type:'italic', motif:'plant-2',    details:'columns'},
+  atlas:    {label:'Atlas',    layout:'index',  type:'sans',   motif:'world',    details:'paired'},
 } as const satisfies Record<string,DesignSpec>
 export type Design = typeof designs[keyof typeof designs]
 export const themes = Object.keys(designs) as (keyof typeof designs)[]
@@ -39,6 +39,7 @@ export const controls = {
   rowGap:['Student row gap',0,12,'mm'],
   logoScale:['Logo size',65,125,'%'],
   artScale:['Artwork size',50,115,'%'],
+  artWeight:['Artwork line weight',0.18,0.55,'mm'],
 } as const
 export type Control=keyof typeof controls
 export const controlKeys=Object.keys(controls) as Control[]
@@ -56,7 +57,7 @@ export function fit(s:Settings){
   return Math.min(1,width/149,(height-2*s.rowGap)/required)
 }
 export type Settings = Student & {
-  rightMargin:number; topMargin:number; bottomMargin:number; titleScale:number; rowGap:number; artScale:number; logoScale:number
+  artWeight:number; rightMargin:number; topMargin:number; bottomMargin:number; titleScale:number; rowGap:number; artScale:number; logoScale:number
   lengthUnit:Exclude<Unit,'%'>
   year: string; collegeName: string; assignmentLabel: string; submissionNote: string; submittedByLabel: string
   leftMargin: number; fontScale: number; subjects: Subject[]; assignments: number[]
@@ -66,7 +67,7 @@ export type Settings = Student & {
 }
 export const storageKey = 'jis-assignment-cover-settings-v1'
 export const defaults: Settings = {
-  rightMargin:16.8, topMargin:15, bottomMargin:14, titleScale:100, rowGap:6.3, artScale:100, logoScale:100, lengthUnit:'mm',
+  artWeight:0.32, rightMargin:16.8, topMargin:15, bottomMargin:14, titleScale:100, rowGap:6.3, artScale:100, logoScale:100, lengthUnit:'mm',
   names: 'Abusina Hossain', collegeIds: '', rolls: '', registrations: '', sections: '', groups: '',
   stream: 'CSE (AIML)', year:'2nd Year', academicYear:'2025–2026', collegeName:'JIS College of Engineering',
   assignmentLabel:'Assignment', submissionNote:'Prepared for academic submission', submittedByLabel:'Submitted by',
@@ -149,12 +150,17 @@ export function makeCovers(s:Settings) {
 export type Cover = ReturnType<typeof makeCovers>[number]
 
 const bytes = (s:string) => Uint8Array.from(atob(s), x=>x.charCodeAt(0))
-export async function openProfiles(file:string, password:string) {
+export async function profileKey(file:string, password:string) {
   const data=JSON.parse(file)
   if (data.version !== 1) throw Error('Unknown format')
   const keyMaterial=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(data.salt),iterations:600000},
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(data.salt),iterations:600000},
     keyMaterial,{name:'AES-GCM',length:256},false,['decrypt'])
+}
+export async function openProfiles(file:string, credential:string|CryptoKey) {
+  const data=JSON.parse(file)
+  if (data.version !== 1) throw Error('Unknown format')
+  const key=typeof credential==='string'?await profileKey(file,credential):credential
   const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(data.iv)},key,bytes(data.ciphertext))
   const profiles=JSON.parse(new TextDecoder().decode(decoded))
   const valid=new Map<string,Student>()

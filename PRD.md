@@ -15,11 +15,12 @@ JIS Assignment Cover Studio creates polished, print-ready A4 assignment front pa
 ## Current request
 
 - Search and check subjects by semester, including local timetable uploads, comma input and manual subjects.
-- Offer registration numbers and three case-insensitive shortcuts in isolated temporary drafts. Keep private profiles encrypted outside the repository.
+- Offer registration numbers and three case-insensitive shortcuts in isolated temporary drafts. Publish only the encrypted profile bundle. Keep its password and plaintext outside the repository.
 - Show the registration session after each supplied registration number, defaulting to 2025–2026. Omit a separate session label on the cover.
 - Save preferences per browser and transfer them by file. No cloud synchronization.
 - Offer ten extensible, low-ink A4 designs with paired logos, readable type, multiple previews and two editable colors.
-- Support workspace keywords and Alt+C, Alt+M, Alt+A. Prompt for the encrypted file and password once per locked session. Switching profiles preserves ordinary preferences.
+- Replace the handmade cover drawings with licensed SVGs. Keep line weights consistent on A4, allow fine adjustment and retain existing saved layout IDs.
+- Support workspace keywords and Alt+C, Alt+M, Alt+A. Load encrypted profiles automatically when requested. Offer optional browser trust after successful password verification. Switching profiles preserves ordinary preferences.
 - Allow typed arithmetic and unit conversion alongside sliders for all four margins, master and title font scaling, student row spacing, logo sizing and artwork sizing. Retain values in draft settings. Protect the printable area at extreme margins.
 
 ## Constraints

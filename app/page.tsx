@@ -132,7 +132,7 @@ export default function Home(){
       <div className="brand"><span><Layers size={23}/></span><h1>Cover Studio</h1><small>JIS</small></div>
       <div className="actions">
         <span className="status" role="status">{temporary?'Private draft':<><CheckCheck/>{status}</>}</span>
-        {(temporary || profiles) && <button className="text" onClick={lock}>{temporary?'Exit private':'Lock'}</button>}
+        {(temporary || profiles) && <button className="text" onClick={lock}>{temporary?'Exit private':'End session'}</button>}
         <button title="Private draft · Alt+C / Alt+M / Alt+A" aria-label="Private draft" aria-keyshortcuts="Alt+C Alt+M Alt+A" className="icon" onClick={()=>open('private')}><LockKeyhole/></button>
         {!temporary&&<button title="Preferences" aria-label="Preferences" className="icon" onClick={()=>open('settings')}><SlidersHorizontal/></button>}
         <button className="primary" disabled={!covers.length} onClick={()=>window.print()}><FileDown/> Export PDF</button>
@@ -176,7 +176,7 @@ export default function Home(){
     <dialog ref={dialog} aria-label={popup==='private'?'Private draft':'Preferences'} onCancel={close}>
       <button className="close" aria-label="Close" onClick={close}><X/></button>
       {popup==='settings' && <SettingsMenu s={s} change={change} close={close}/>}
-      {popup==='private' && <PrivateForm initial={requested} profiles={profiles} remember={setProfiles} apply={activate}/>}
+      {popup==='private' && <PrivateForm initial={requested} profiles={profiles} remember={setProfiles} apply={activate} exit={()=>{close();lock()}}/>}
     </dialog>
   </main>
 }

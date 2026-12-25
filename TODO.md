@@ -23,3 +23,9 @@
 - [x] **6.3** `done` — Implement and test numeric controls, units and fit.
 - [x] **6.4** `done` — Check shortcuts, privacy, screen and print output.
 - [x] **6.5** `done` — Publish and verify the live changes.
+- [x] **7.1** `done` — Source SVGs and verify licenses.
+- [x] **7.2** `done` — Replace drawings and add line weight control.
+- [x] **7.3** `done` — Validate saved settings, layout and print.
+- [x] **7.4** `done` — Add hosted encrypted profiles and trusted browser access.
+- [x] **7.5** `done` — Verify trust, isolation, errors and public file contents.
+- [ ] **7.6** `in progress` — Publish and verify the live update.

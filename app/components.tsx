@@ -1,4 +1,6 @@
-import { useEffect, useState, useRef, type CSSProperties } from 'react'
+import { useEffect, useEffectEvent, useState, useRef, type CSSProperties } from 'react'
+import { profileKey } from './model'
+import { hostedProfiles, browserKey } from './profile-storage'
 import { Artwork } from './artwork'
 import { designs, registrationSession, controls, controlKeys, fit, maxValue, type Control } from './model'
 import { calculate, displayValue, units } from './measurements'
@@ -24,7 +26,7 @@ export function Sheet({s,c}:{s:Settings;c:Cover}) {
     '--intensity':Math.min(78,9600/Math.max(1,brightness))+'%',
     '--a':s.accent,'--b':s.secondary,'--left':(s.leftMargin/210*100)+'cqw','--scale':s.fontScale/100,
     '--subject':(title.length>55?4.2:title.length>35?4.85:title.length>19?5.7:7.35)*fit(s)+'cqw',
-    '--unit':fit(s)+'cqw','--logos':s.logoScale/100,'--title':s.titleScale/100,'--art':s.artScale/100,
+    '--unit':fit(s)+'cqw','--logos':s.logoScale/100,'--title':s.titleScale/100,
     '--top':s.topMargin/2.1+'cqw','--right':s.rightMargin/2.1+'cqw','--bottom':s.bottomMargin/2.1+'cqw',
     '--row':s.rowGap/2.1+'cqw',
   } as CSSProperties
@@ -39,9 +41,9 @@ export function Sheet({s,c}:{s:Settings;c:Cover}) {
       <img alt="JIS University" src={base+'/JIS_University.svg'}/>
     </header>
     <section className="hero">
-      <Artwork motif={design.motif}/>
+      <Artwork motif={design.motif} size={fit(s)*s.artScale/100} weight={s.artWeight} number={number}/>
       <div className="title">
-        <div className="kicker">{s.assignmentLabel || defaults.assignmentLabel} <b>{number}</b></div>
+        <div className="kicker">{s.assignmentLabel || defaults.assignmentLabel} <b className={design.motif==='laurel-wreath'?'sr-only':''}>{number}</b></div>
         <h2>{title.split('/').map((part,i)=>i?<span key={i}>/<wbr/>{part}</span>:part)}</h2>
       </div>
     </section>
@@ -234,7 +236,7 @@ function Measurement({s,change,field}:{field:Control}&Editor){
       <button className="text" title={'Reset to '+format(defaults[field])} aria-label={'Reset '+label} onClick={()=>update(defaults[field])}><RotateCcw/></button>
     </div>
     <input aria-label={label+' slider'} aria-valuetext={format(s[field])} id={field} type="range" min={min} max={max}
-      step={kind==='%'?1:0.1} value={s[field]} onChange={e=>update(Number(e.target.value))}/>
+      step={kind==='%'?1:field==='artWeight'?0.01:0.1} value={s[field]} onChange={e=>update(Number(e.target.value))}/>
     {error && <p id={field+'-error'} role="alert">{error}</p>}
   </div>
 }
@@ -297,39 +299,135 @@ export function SettingsMenu({s,change,close}:{s:Settings;change:Editor['change'
   </>
 }
 
-export function PrivateForm({apply,profiles,remember,initial}:{apply:(data:Student,newTab:boolean)=>void;profiles:Map<string,Student>|null;remember:(v:Map<string,Student>)=>void;initial:string}) {
+type ProfileMap=Map<string,Student>
+type PrivateProps={
+  apply:(data:Student,newTab:boolean)=>void
+  profiles:ProfileMap|null
+  remember:(v:ProfileMap)=>void
+  initial:string
+  exit:()=>void
+}
+
+export function PrivateForm({apply,profiles,remember,initial,exit}:PrivateProps) {
   const [selected,setSelected]=useState(initial)
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
   const [tab,setTab]=useState(false)
+  const [save,setSave]=useState(false)
+  const [loading,setLoading]=useState(true)
+  const [trusted,setTrusted]=useState(false)
+  const [available,setAvailable]=useState(true)
+  const [file,setFile]=useState('')
+  const [local,setLocal]=useState(false)
+  const [attempt,setAttempt]=useState(0)
+  const [restored,setRestored]=useState<ProfileMap|null>(null)
+  const active=profiles || restored
+  const arrive=useEffectEvent((entries:ProfileMap)=>{
+    const entry=entries.get(initial)
+    if(entry){remember(entries);apply(entry,false)}
+    else setRestored(entries)
+  })
+
+  useEffect(()=>{
+    const controller=new AbortController()
+    const {signal}=controller
+    async function load(){
+      let stored:CryptoKey|undefined
+      try{
+        stored=await browserKey('read')
+        if(signal.aborted)return
+        setTrusted(!!stored)
+      }catch{if(!signal.aborted)setAvailable(false)}
+      if(signal.aborted || profiles)return
+      try{
+        const encrypted=await hostedProfiles(signal)
+        if(signal.aborted)return
+        setFile(encrypted)
+        if(stored){
+          try{
+            const entries=await openProfiles(encrypted,stored)
+            if(!signal.aborted)arrive(entries)
+          }catch{
+            if(!signal.aborted)setError('The saved key no longer works. Enter your password again.')
+          }
+        }
+      }catch{
+        if(!signal.aborted)setError('Could not load encrypted profiles. Retry or use a local file.')
+      }
+    }
+    void load().finally(()=>{if(!signal.aborted)setLoading(false)})
+    return ()=>controller.abort()
+  },[profiles,attempt])
+
+  async function forget(){
+    setBusy(true)
+    try{await browserKey('forget');exit()}
+    catch{setError('Could not forget this browser. Clear site data to remove access.')}
+    finally{setBusy(false)}
+  }
+
   return <form autoComplete="off" onSubmit={async event=>{
     event.preventDefault()
+    if(busy || loading)return
     const element=event.currentTarget
+    const stillOpen=()=>element.isConnected && element.closest('dialog[open]')
     const form=new FormData(element)
-    const code=normalize(String(form.get('code')))
+    const code=normalize(selected)
     setBusy(true)
+    setError('')
     try {
-      const entries=profiles || await openProfiles(await readFile(form.get('file') as File),String(form.get('password')).trim())
-      if(!element.isConnected || !element.closest('dialog[open]'))return
+      let entries=active
+      let key:CryptoKey|undefined
+      if(!entries){
+        const encrypted=local?await readFile(form.get('file') as File):file
+        key=await profileKey(encrypted,String(form.get('password')).trim())
+        entries=await openProfiles(encrypted,key)
+      }
+      if(!stillOpen())return
       const entry=entries.get(code)
-      if (!entry) throw Error()
+      if(!entry)throw Error()
+      if(save && !local && key){
+        try{await browserKey('save',key)}
+        catch{
+          setAvailable(false)
+          setSave(false)
+          setRestored(entries)
+          setError('This browser could not save access. Continue for this tab only.')
+          return
+        }
+      }
+      if(!stillOpen())return
       remember(entries)
       apply(entry,tab)
-    } catch {setError('Check the profile file, password and shortcut.')}
+    } catch {setError('Check the password and shortcut, then try again.')}
     finally {setBusy(false)}
   }}>
     <h2>Private draft</h2>
-    <p>Choose a shortcut or type a keyword. Unlock once per tab, then switch instantly with Alt+C, Alt+M or Alt+A. Your saved draft stays unchanged.</p>
-    <div className="shortcut-keys">{Object.entries(shortcuts).map(([key,word])=>
-      <button type="button" disabled={busy} key={key} aria-pressed={normalize(selected)===word}
-        onClick={()=>setSelected(word)}>Alt + {key.slice(-1)}</button>)}</div>
-    {!profiles && <>
-      <label>Encrypted profiles<input type="file" name="file" accept=".jis" required/></label>
-      <label>File password<input type="password" autoComplete="new-password" name="password" required/></label>
+    {loading?<p role="status">Checking private access…</p>:<>
+      <p>{active?'Choose a profile to use in a temporary draft.':'Choose a profile and unlock it on this device.'} Your saved work stays unchanged.</p>
+      <div className="shortcut-keys">{Object.entries(shortcuts).map(([key,word])=>
+        <button type="button" disabled={busy} key={key} aria-pressed={normalize(selected)===word}
+          onClick={()=>setSelected(word)}>Alt + {key.slice(-1)}</button>)}</div>
+      {!active && <>
+        {!file && !local && <button type="button" className="text" onClick={()=>{setError('');setLoading(true);setAttempt(v=>v+1)}}>Retry download</button>}
+        <button type="button" className="text source-toggle" disabled={busy}
+          onClick={()=>{setError('');setLocal(!local);setSave(false)}}>{local?'Use hosted profiles':'Use a local file'}</button>
+        {local && <label>Encrypted profiles<input type="file" name="file" accept=".jis,.json" required/></label>}
+        <label>File password<input type="password" autoComplete="off" name="password" required/></label>
+        {!local && available && <>
+          <label className="check"><input type="checkbox" checked={save} disabled={busy} onChange={e=>setSave(e.target.checked)}/> Remember this browser</label>
+          <p className="hint">Anyone using this browser profile can then open these drafts with a shortcut. Use only on a personal device.</p>
+        </>}
+        {!available && <p className="hint">Browser storage unavailable. Unlock for this tab only.</p>}
+      </>}
+      <label>Shortcut<input name="code" value={selected} onChange={e=>setSelected(e.target.value)} type="password" autoComplete="off" required/></label>
+      <label className="check"><input type="checkbox" checked={tab} onChange={e=>setTab(e.target.checked)}/><ExternalLink/> Open in a new tab</label>
+      {error&&<p role="alert">{error}</p>}
+      <button className="primary" disabled={busy||(!active&&!file&&!local)}><LockKeyhole/> {busy?'Working…':'Open private draft'}</button>
+      {trusted && <>
+        <button type="button" disabled={busy} className="subtle" onClick={forget}>Forget this browser</button>
+        <p className="hint">Close any other open private tabs to end those sessions.</p>
+      </>}
     </>}
-    <label>Shortcut<input name="code" value={selected} onChange={e=>setSelected(e.target.value)} type="password" autoComplete="off" required/></label>
-    <label className="check"><input type="checkbox" checked={tab} onChange={e=>setTab(e.target.checked)}/><ExternalLink/> Open in a new tab</label>
-    {error&&<p role="alert">{error}</p>}
-    <button className="primary" disabled={busy}><LockKeyhole/> {busy?'Unlocking…':'Open private draft'}</button>
   </form>
 }

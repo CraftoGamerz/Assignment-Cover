@@ -73,18 +73,20 @@ input[type=range]{width:100%;margin:6px 0}
 .measure input[type=text]:focus{width:53%}
 .measure p{margin:0}
 .fit{background:var(--soft);color:#353795;padding:8px 12px;border-radius:8px}
-.themes .sample .secondary{color:var(--b)}
 .themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:16px}
 .themes button{display:grid;border:1px solid var(--line);font-size:11px;justify-items:center;padding:9px 0}
 @media screen and (max-width:350px){.themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .themes button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--soft)}
 .sample{position:relative;width:46px;height:65px;box-shadow:0 1px 5px #1020502b;background:white}
-.sample .art{width:23px;position:absolute;top:14px;right:2px;stroke-width:3;color:var(--a)}
+.sample .art{width:18px;height:auto;position:absolute;top:13px;right:3px;color:color-mix(in srgb,var(--a) 75%,#111527)}
 .sample:before,.sample:after{content:"";position:absolute;inset:28% 52% auto 10%;height:3px;background:#262b43;box-shadow:0 5px #262b43}
 .sample:after{height:1px;inset:62% 12% auto;background:#abb1c2;box-shadow:0 5px #abb1c2,0 10px #abb1c2}
-.sample[data-layout=center] .art,.sample[data-layout=crest] .art{right:11px;top:1px}
-.sample[data-layout=center] .art{top:9px}
-.sample[data-layout=center]:before,.sample[data-layout=crest]:before{inset:35% 19% auto}
+.sample[data-layout=crest] .art{right:15px;top:4px;width:16px}
+.sample[data-layout=center] .art{top:34px;right:8px;width:30px}
+.sample[data-layout=center] .art{overflow:visible}
+.sample .art.taper{transform:scaleY(1.65)}
+.sample[data-layout=center]:before{inset:28% 19% auto}
+.sample[data-layout=crest]:before{inset:35% 19% auto}
 .sample.frame{outline:1px solid var(--a);outline-offset:-3px}
 .sample[data-layout=index] .art{left:2px}
 .sample[data-layout=index]:before{left:52%;right:9%}
@@ -109,6 +111,9 @@ input[type=color]{border:none;padding:0;width:32px;height:32px;cursor:pointer;ba
 dialog{border:0;border-radius:18px;width:min(400px,94%);padding:26px;color:inherit}
 dialog::backdrop{background:#18193365;backdrop-filter:blur(4px)}
 dialog .close{position:absolute;right:14px;top:14px}
+dialog .source-toggle{display:flex;margin:9px 0 0 auto;font-size:12px}
+dialog .hint{margin:4px 0 0;font-weight:400}
+dialog{max-height:92dvh;overflow-y:auto}
 dialog :is(.outline,.primary,.import,label,.subtle){width:100%;margin-top:12px}
 .import{position:relative;overflow:hidden}
 .import input{position:absolute;inset:0;cursor:pointer;opacity:0}

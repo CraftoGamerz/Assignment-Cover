@@ -21,5 +21,8 @@ This is a static, client-side application. No server-side API, database, authent
 - A lone metadata value applies to all names; ordered values apply by index.
 - User data is local to the browser; no request payloads or external storage are used.
 - Exclude profile files, password files and downloaded preferences from version control.
+- The only publishable profile file is `public/profiles.enc.json` with exactly version, salt, iv and ciphertext. Load with a same-origin GET when private mode opens. No plaintext student data, passwords or keys go into the repository or network requests.
+- On explicit consent after authenticated decryption, save a non-extractable AES-GCM CryptoKey in IndexedDB under a project-specific database. All pages on the same origin share browser storage. Anyone using a remembered browser profile can open the drafts. Forget removes the stored key and ends the current session. The local upload fallback never stores its key.
 - Shortcut keys resolve to normalized aliases only. No credential, keyword buffer or decrypted entry is persisted. Switching profiles overrides the student fields of a temporary copy. Keep the same draft and unlock state after cancelling the dialog.
 - Derive the theme ID type, picker and saved preference validation from a single registry. Each design supplies a stable ID, label, typography, layout and optional line motif.
+- Store artWeight as a numeric millimetre value from 0.18 to 0.55, default 0.32 for earlier drafts. Treat it as the nominal outline width. Use proportional strokes for fine rules and filled ornaments.

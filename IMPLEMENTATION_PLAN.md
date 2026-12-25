@@ -48,3 +48,12 @@ Source 05c4d32 and Pages 19442c0 passed deployment checks. Verified all eight ca
 ### Verification
 
 Source 64e179c and Pages e05bdc0 deployed successfully. Six unit tests and lint passed. Verified keyword and keyboard activation, cancellation, private isolation, calculations, settings transfer, mobile controls, all ten print layouts and a 44-page A4 batch. Live checks confirmed the new stylesheets, shortcut prompts, registration session and formula inputs.
+
+## Phase 7 — Sourced cover artwork
+
+7.1 Verify licenses, select eight outlines and two dividers, and retain their source notices.
+7.2 After 7.1, replace the artwork in every layout and thumbnail and implement adjustable print weight.
+7.3 After 7.2, test old drafts, strokes, A4 output, grayscale legibility and layout fit.
+7.4 After 7.3, add the encrypted bundle and optional trusted browser access with explicit removal.
+7.5 After 7.4, check unlock, reload, browser isolation, failure states, forget and publication privacy.
+7.6 After 7.5, publish both changes as CraftoGamerz and verify the live assets.

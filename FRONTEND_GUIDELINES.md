@@ -4,8 +4,11 @@
 
 - Premium, quiet, print-first editorial layout.
 - Use restrained color, fine rules, whitespace, and type hierarchy instead of ornamental graphics.
+- Use a single, restrained ink tone for each sourced motif. Keep native SVG proportions. Default to 0.32 mm for outline strokes at A4 and preserve the original tapered edges on dividers. Keep the two institutional logos unchanged. Check the design picker and grayscale print at small and large artwork sizes.
 - Keep the five original design IDs and add five new designs. Use white paper, fine strokes, no filled panels and readable dark text. Differentiate title alignment, type, rules, ornaments and student layouts. Keep important content inside print margins. Use the same artwork in the design picker.
 - Display keyboard alternatives in the private dialog. Keep text fields editable without triggering shortcuts mid-word.
+- Show password entry only when needed, an explicit opt-in for device trust with a shared-browser warning and a way to forget trusted access. Keep file upload available as a fallback.
+- In Minimal, set the assignment number within the open center of the laurel. Leave it beside the label on all other layouts. Match the secondary color to the fine separating rules.
 
 ## Color and type
 
