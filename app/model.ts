@@ -1,13 +1,63 @@
+import type { Unit } from './measurements'
+
 export type Subject = {id: string; name: string; code: string}
-export const themes = ['minimal','editorial','frame','ribbon','ledger'] as const
+type DesignSpec = {
+  label:string
+  layout:'side'|'center'|'crest'|'index'
+  type:'sans'|'serif'|'italic'|'mono'
+  motif:'orbit'|'leaf'|'filigree'|'wave'|'grid'|'peak'|'sun'|'shell'|'lotus'|'stars'
+  details:'paired'|'lined'|'columns'
+}
+export const designs = {
+  minimal:  {label:'Minimal',  layout:'side',   type:'sans',   motif:'orbit',    details:'paired'},
+  editorial:{label:'Editorial',layout:'side',   type:'serif',  motif:'leaf',     details:'lined'},
+  frame:    {label:'Frame',    layout:'center', type:'serif',  motif:'filigree', details:'paired'},
+  ribbon:   {label:'Ribbon',   layout:'center', type:'italic', motif:'wave',     details:'columns'},
+  ledger:   {label:'Ledger',   layout:'index',  type:'mono',   motif:'grid',     details:'lined'},
+  alpine:   {label:'Alpine',   layout:'side',   type:'sans',   motif:'peak',     details:'columns'},
+  dawn:     {label:'Dawn',     layout:'crest',  type:'serif',  motif:'sun',      details:'paired'},
+  nautilus: {label:'Nautilus', layout:'side',   type:'italic', motif:'shell',    details:'lined'},
+  lotus:    {label:'Lotus',    layout:'crest',  type:'italic', motif:'lotus',    details:'columns'},
+  atlas:    {label:'Atlas',    layout:'index',  type:'sans',   motif:'stars',    details:'paired'},
+} as const satisfies Record<string,DesignSpec>
+export type Design = typeof designs[keyof typeof designs]
+export const themes = Object.keys(designs) as (keyof typeof designs)[]
 export const semesters = [1,2,3,4,5,6,7,8]
 export const studentFields = {
   names: 'Names', collegeIds: 'College IDs', rolls: 'Roll numbers',
   registrations: 'Registration numbers', sections: 'Sections', groups: 'Groups',
-  stream: 'Stream', academicYear: 'Academic session',
+  stream: 'Stream', academicYear: 'Registration session',
 }
 export type Student = Record<keyof typeof studentFields, string>
+export const controls = {
+  fontScale:['Master font size',80,120,'%'],
+  titleScale:['Subject title',70,135,'%'],
+  leftMargin:['Left binding margin',8,120,'mm'],
+  rightMargin:['Right margin',8,120,'mm'],
+  topMargin:['Top margin',8,120,'mm'],
+  bottomMargin:['Bottom margin',8,120,'mm'],
+  rowGap:['Student row gap',0,12,'mm'],
+  logoScale:['Logo size',65,125,'%'],
+  artScale:['Artwork size',50,115,'%'],
+} as const
+export type Control=keyof typeof controls
+export const controlKeys=Object.keys(controls) as Control[]
+export function maxValue(key:Control,s:Settings){
+  if(key==='leftMargin')return Math.min(120,140-s.rightMargin)
+  if(key==='rightMargin')return Math.min(120,140-s.leftMargin)
+  if(key==='topMargin')return Math.min(120,152-s.bottomMargin)
+  if(key==='bottomMargin')return Math.min(120,152-s.topMargin)
+  return controls[key][2]
+}
+export function fit(s:Settings){
+  const width=210-s.leftMargin-s.rightMargin
+  const height=297-s.topMargin-s.bottomMargin
+  const required=216 + Math.max(0,s.fontScale-100)*1.22 + Math.max(0,s.titleScale-100)*.78 + Math.max(0,s.logoScale-100)*.25 + Math.max(0,s.artScale-100)*.22
+  return Math.min(1,width/149,(height-2*s.rowGap)/required)
+}
 export type Settings = Student & {
+  rightMargin:number; topMargin:number; bottomMargin:number; titleScale:number; rowGap:number; artScale:number; logoScale:number
+  lengthUnit:Exclude<Unit,'%'>
   year: string; collegeName: string; assignmentLabel: string; submissionNote: string; submittedByLabel: string
   leftMargin: number; fontScale: number; subjects: Subject[]; assignments: number[]
   theme: typeof themes[number]; accent: string; secondary: string; sortMode: 'student'|'subject'
@@ -16,8 +66,9 @@ export type Settings = Student & {
 }
 export const storageKey = 'jis-assignment-cover-settings-v1'
 export const defaults: Settings = {
+  rightMargin:16.8, topMargin:15, bottomMargin:14, titleScale:100, rowGap:6.3, artScale:100, logoScale:100, lengthUnit:'mm',
   names: 'Abusina Hossain', collegeIds: '', rolls: '', registrations: '', sections: '', groups: '',
-  stream: 'CSE (AIML)', year:'2nd Year', academicYear:'2025–26', collegeName:'JIS College of Engineering',
+  stream: 'CSE (AIML)', year:'2nd Year', academicYear:'2025–2026', collegeName:'JIS College of Engineering',
   assignmentLabel:'Assignment', submissionNote:'Prepared for academic submission', submittedByLabel:'Submitted by',
   leftMargin:25.4, fontScale:100, subjects:[{id:'OS',name:'Operating System',code:'AM301'}],
   assignments:[1,2], theme:'minimal', accent:'#313EAD', secondary:'#A584FF', sortMode:'student',
@@ -27,6 +78,14 @@ export const defaults: Settings = {
 export const colorPattern = /^#[0-9a-f]{6}$/i
 export const split = (value:string) => value.split(/[,\n]/).map(v=>v.trim())
 export const normalize = (value:string) => value.trim().toLowerCase()
+export function registrationSession(value:string) {
+  return (value.trim() || defaults.academicYear).replace(/^2025\s*[-–]\s*(?:20)?26$/,defaults.academicYear)
+}
+export const shortcuts = {KeyC:'cocfun', KeyM:'mates', KeyA:'aizen'} as const
+export const keywords:readonly string[] = Object.values(shortcuts)
+export function isShortcut(value:string) {
+  return keywords.includes(normalize(value))
+}
 export const identity = (s: Subject) => normalize(s.code || s.name)
 export function readSubjects(data: unknown, timetable = false): Subject[] {
   if (!Array.isArray(data) || data.length > 250) throw Error('Invalid subject list')
@@ -54,14 +113,20 @@ export function readSettings(input: unknown): Settings {
   if (!colorPattern.test(result.accent) || !colorPattern.test(result.secondary) ||
      !themes.includes(result.theme) || !['student','subject'].includes(result.sortMode)) throw Error('Invalid styles')
   result.subjects = readSubjects(value.subjects)
+  result.academicYear=registrationSession(result.academicYear)
   result.assignments = [1,2].filter(n=>Array.isArray(value.assignments) && value.assignments.includes(n))
   if (!result.assignments.length) throw Error('No assignment')
   for (const n of semesters) if (value.catalogs?.[n]) result.catalogs[n] = readSubjects(value.catalogs[n])
   for (const n of semesters) if (value.selections?.[n]) result.selections[n] = readSubjects(value.selections[n])
   if (semesters.includes(value.semester)) result.semester=value.semester
   if ([1,2,4].includes(value.columns)) result.columns=value.columns
-  if (Number.isFinite(value.leftMargin)) result.leftMargin = Math.max(12, Math.min(40,value.leftMargin + (value.fontScale == null ? 25.4 : 0)))
-  if (Number.isFinite(value.fontScale)) result.fontScale=Math.max(80,Math.min(120,value.fontScale))
+  if(!['mm','cm','in','pt','pc','px'].includes(result.lengthUnit))throw Error('Invalid length unit')
+  for(const key of controlKeys){
+    if(!Number.isFinite(value[key]))continue
+    const legacy=key==='leftMargin' && value.fontScale==null ? 25.4 : 0
+    result[key]=Math.max(controls[key][1],Math.min(controls[key][2],value[key]+legacy))
+  }
+  for(const key of controlKeys)if(result[key]>maxValue(key,result)+1e-6)throw Error('Insufficient print area')
   return result
 }
 
@@ -101,6 +166,7 @@ export async function openProfiles(file:string, password:string) {
       student[field]=v
     }
     valid.set(normalize(shortcut),student)
+    student.academicYear=registrationSession(student.academicYear)
   }
   return valid
 }

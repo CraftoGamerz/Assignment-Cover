@@ -36,3 +36,11 @@
 ### Verification
 
 Source 05c4d32 and Pages 19442c0 passed deployment checks. Verified all eight catalogs, both logos and the stylesheets on the live site. Chrome tests covered mobile preview, private tab isolation, preference transfer and all five layouts. The print test produced 44 A4 pages for two students, 11 subjects and two assignments at 120% type and a 40 mm binding margin.
+
+## Phase 6 — Shortcuts and print design
+
+6.1 Connect workspace and field shortcuts to private drafts, validate lock and switching behavior.
+6.2 After 6.1, refactor the design picker and covers around a shared registry, revise the existing five and add five line-based templates. Document how to extend the registry. Attach the session to the registration number.
+6.3 After 6.2, add typed size controls, unit conversion, expression parsing, limits, persistence and automatic fitting.
+6.4 After 6.3, verify shortcuts, privacy, calculations, screen layouts and printed sheets with backgrounds off.
+6.5 After 6.4, publish as CraftoGamerz and confirm the live application.

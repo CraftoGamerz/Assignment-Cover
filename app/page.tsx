@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 'react'
 import { BookOpen, Users, Palette, LockKeyhole, SlidersHorizontal, Grid2X2, Columns2, Square, FileDown, CheckCheck, X, Layers, Eye, PenLine, ArrowDownUp, Files } from 'lucide-react'
-import {defaults, makeCovers, readSettings, storageKey, type Settings, type Student} from './model'
+import {defaults, makeCovers, readSettings, storageKey, keywords, shortcuts, isShortcut, normalize, type Settings, type Student} from './model'
 import {Subjects, Students, Design, Sheet, SettingsMenu, PrivateForm, two} from './components'
 import './covers.css'
 
@@ -12,6 +12,7 @@ export default function Home(){
   const [draft,setDraft]=useState(defaults)
   const [temporary,setTemporary]=useState<Settings|null>(null)
   const [profiles,setProfiles]=useState<Map<string,Student>|null>(null)
+  const [requested,setRequested]=useState('')
   const [panel,setPanel]=useState(0)
   const [mobilePreview,setMobilePreview]=useState(false)
   const [status,setStatus]=useState('Loading…')
@@ -57,7 +58,7 @@ export default function Home(){
     try{localStorage.setItem(storageKey,JSON.stringify(next));setStatus('Saved locally')}
     catch{setStatus('Storage full or disabled')}
   }
-  function close(){dialog.current?.close();setPopup(null)}
+  function close(){dialog.current?.close();setPopup(null);setRequested('')}
   function open(view:'private'|'settings'){setPopup(view);dialog.current?.showModal()}
   function activate(fields:Student,newTab:boolean) {
     close()
@@ -76,8 +77,51 @@ export default function Home(){
       }
     }
     setTemporary(copy)
+    setMobilePreview(false)
     setPanel(1)
   }
+  function launch(value:string) {
+    if(document.activeElement instanceof HTMLInputElement)document.activeElement.blur()
+    const code=normalize(value)
+    const entry=profiles?.get(code)
+    if(entry) return activate(entry,false)
+    setRequested(code)
+    open('private')
+  }
+  const onShortcut=useEffectEvent(launch)
+  useEffect(()=>{
+    if(popup)return
+    let prefix=''
+    let last=0
+    function reset(){prefix=''}
+    function keydown(e:KeyboardEvent){
+      if(e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey){reset();return}
+      if(e.repeat)return
+      if(e.altKey){
+        reset()
+        const code=shortcuts[e.code as keyof typeof shortcuts]
+        if(code && !e.shiftKey){e.preventDefault();onShortcut(code)}
+        return
+      }
+      if(e.key==='Shift')return
+      if(e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.closest('input,textarea,select,dialog')))return reset()
+      if(!/^[a-z]$/i.test(e.key))return reset()
+      const letter=e.key.toLowerCase()
+      if(e.timeStamp-last>2500)reset()
+      last=e.timeStamp
+      prefix+=letter
+      if(!keywords.some(k=>k.startsWith(prefix)))prefix=letter
+      if(isShortcut(prefix)){onShortcut(prefix);reset()}
+    }
+    window.addEventListener('keydown',keydown)
+    window.addEventListener('blur',reset)
+    window.addEventListener('pointerdown',reset)
+    return ()=>{
+      window.removeEventListener('keydown',keydown)
+      window.removeEventListener('blur',reset)
+      window.removeEventListener('pointerdown',reset)
+    }
+  },[popup])
   function lock(){
     setProfiles(null)
     setTemporary(null)
@@ -89,7 +133,7 @@ export default function Home(){
       <div className="actions">
         <span className="status" role="status">{temporary?'Private draft':<><CheckCheck/>{status}</>}</span>
         {(temporary || profiles) && <button className="text" onClick={lock}>{temporary?'Exit private':'Lock'}</button>}
-        <button title="Private draft" aria-label="Private draft" className="icon" onClick={()=>open('private')}><LockKeyhole/></button>
+        <button title="Private draft · Alt+C / Alt+M / Alt+A" aria-label="Private draft" aria-keyshortcuts="Alt+C Alt+M Alt+A" className="icon" onClick={()=>open('private')}><LockKeyhole/></button>
         {!temporary&&<button title="Preferences" aria-label="Preferences" className="icon" onClick={()=>open('settings')}><SlidersHorizontal/></button>}
         <button className="primary" disabled={!covers.length} onClick={()=>window.print()}><FileDown/> Export PDF</button>
       </div>
@@ -103,9 +147,9 @@ export default function Home(){
             <div className="row assignments"><h3>Assignments</h3><div className="switch">
               {[[1],[2],[1,2]].map((nums,i)=><button key={i} aria-pressed={s.assignments.length===nums.length && nums.every(n=>s.assignments.includes(n))} onClick={()=>change({assignments:nums})}>{['01','02','Both'][i]}</button>)}
             </div></div>
-            <Subjects s={s} change={change} key={s.semester}/>
+            <Subjects s={s} change={change} launch={launch} key={s.semester}/>
           </>}
-          {panel===1 && <Students s={s} change={change}/>}
+          {panel===1 && <Students s={s} change={change} launch={launch}/>}
           {panel===2 && <Design s={s} change={change}/>}
         </div>
       </aside>
@@ -132,7 +176,7 @@ export default function Home(){
     <dialog ref={dialog} aria-label={popup==='private'?'Private draft':'Preferences'} onCancel={close}>
       <button className="close" aria-label="Close" onClick={close}><X/></button>
       {popup==='settings' && <SettingsMenu s={s} change={change} close={close}/>}
-      {popup==='private' && <PrivateForm profiles={profiles} remember={setProfiles} apply={activate}/>}
+      {popup==='private' && <PrivateForm initial={requested} profiles={profiles} remember={setProfiles} apply={activate}/>}
     </dialog>
   </main>
 }

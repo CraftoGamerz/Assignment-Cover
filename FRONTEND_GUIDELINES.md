@@ -4,7 +4,8 @@
 
 - Premium, quiet, print-first editorial layout.
 - Use restrained color, fine rules, whitespace, and type hierarchy instead of ornamental graphics.
-- Keep all five templates distinct but minimal.
+- Keep the five original design IDs and add five new designs. Use white paper, fine strokes, no filled panels and readable dark text. Differentiate title alignment, type, rules, ornaments and student layouts. Keep important content inside print margins. Use the same artwork in the design picker.
+- Display keyboard alternatives in the private dialog. Keep text fields editable without triggering shortcuts mid-word.
 
 ## Color and type
 
@@ -16,7 +17,7 @@
 ## Layout
 
 - A4 portrait, 210 × 297 mm.
-- Default left binding margin: 25.4 mm / 1 inch, adjustable from 12–40 mm.
+- Default left binding margin is 25.4 mm (1 inch). Support 8–120 mm per side with room for at least 70 × 145 mm of content. Scale type and artwork to fit narrower or shorter printable areas. Show units and an accessible reset on each control.
 - Pair the college and university marks above a bold subject and assignment composition. Use precise line art, an academic context strip and a legible student table. Scale type and margins with preview width. Offer palettes, native color pickers and hex editing for two colors.
 - Use labelled checkboxes, keyboard search, visible focus and inline error states. Fit each A4 sheet separately for print.
 
@@ -26,3 +27,4 @@
 - Range inputs need accessible labels and clear value outputs.
 - Use visible focus styles and semantic buttons.
 - Missing values render as an em dash.
+- Pair the registration number with a smaller parenthesized session. The course strip contains paper code, year and semester.

@@ -18,3 +18,8 @@
 - [x] **5.2** `done` — Implement studio, preferences, temporary sessions and covers.
 - [x] **5.3** `done` — Test privacy, interaction, print and build.
 - [x] **5.4** `done` — Publish and verify GitHub Pages.
+- [x] **6.1** `done` — Connect and validate private shortcuts.
+- [x] **6.2** `done` — Implement ten extensible low-ink designs and pair registration numbers with the registration session.
+- [x] **6.3** `done` — Implement and test numeric controls, units and fit.
+- [x] **6.4** `done` — Check shortcuts, privacy, screen and print output.
+- [ ] **6.5** `in progress` — Publish and verify the live changes.

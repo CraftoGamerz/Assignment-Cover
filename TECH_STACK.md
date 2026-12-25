@@ -6,7 +6,7 @@
 - React and React DOM `19.2.8`
 - TypeScript `5.9.3`
 - lucide-react `0.577.0` for labelled controls
-- CSS in `app/globals.css` and `app/covers.css`
+- CSS in `app/globals.css` and `app/covers.css`. Native keyboard events, a typed design registry in `app/model.ts` and inline SVG motifs in `app/artwork.tsx` use the existing runtime.
 
 ## Build and deployment
 
@@ -17,11 +17,12 @@
 ## Data and auth
 
 - No backend, database, or application authentication.
+- Unit calculations in `app/measurements.ts` use a TypeScript arithmetic parser with an allowlist of operators and units. No dynamic code execution.
 - Browser `localStorage` stores device-local draft settings.
 
 ## Testing
 
-- ESLint 9.39.4, eslint-config-next 16.2.6, Node 24.15.0 assertions (`node --test tests/model.test.mjs`) and local browser smoke tests. Native file, storage and Web Crypto APIs. No database or auth dependencies.
+- ESLint 9.39.4, eslint-config-next 16.2.6, Node 24.15.0 assertions (`node --test tests/*.test.mjs`) and local browser smoke tests. Native file, storage and Web Crypto APIs. No database or auth dependencies.
 
 - `npm run build:github` validates the GitHub Pages static export.
 - Check deployed HTML and its hashed stylesheet endpoint return HTTP 200.
