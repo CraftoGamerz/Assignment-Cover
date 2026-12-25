@@ -22,4 +22,4 @@
 - [x] **6.2** `done` — Implement ten extensible low-ink designs and pair registration numbers with the registration session.
 - [x] **6.3** `done` — Implement and test numeric controls, units and fit.
 - [x] **6.4** `done` — Check shortcuts, privacy, screen and print output.
-- [ ] **6.5** `in progress` — Publish and verify the live changes.
+- [x] **6.5** `done` — Publish and verify the live changes.
